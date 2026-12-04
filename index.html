@@ -4,58 +4,66 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>World of Bloxburg Queen Portal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&display=swap">
 <style>
-:root{--green:#2f9e4f;--deep:#1d6b34;--ink:#0b0b0b;--white:#fff;--soft:#e7f5ea;--line:#c6e3cd;--muted:#4b6653}
+:root{--bg:#fff3f8;--surface:#fff;--ink:#2a0a24;--muted:#7a5470;--pink:#e0148c;--pink-ink:#fff;--gold:#c98a00;--line:#f1c9de;--glow:rgba(224,20,140,.18);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#1c0618;--surface:#2b0d26;--ink:#ffeef8;--muted:#c79bbb;--pink:#ff4fb8;--pink-ink:#2a0a24;--gold:#ffc83d;--line:#4a1b41;--glow:rgba(255,79,184,.25);color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--green);color:var(--ink);font:400 1rem/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;min-height:100vh}
-.logo{text-align:center;padding:26px 16px 8px;font-family:Impact,Haettenschweiler,'Arial Narrow Bold',sans-serif;color:var(--white);line-height:.95;text-shadow:2px 2px 0 var(--ink)}
-.logo b{display:block;font-weight:400;font-size:clamp(2.6rem,11vw,4.4rem);letter-spacing:.02em}
-.logo i{display:block;font-style:normal;font-size:1.1rem;margin:2px 0}
-.logo span{display:block;font-size:clamp(1.8rem,8vw,3rem);letter-spacing:.04em}
-.tag{text-align:center;color:var(--white);margin:0 0 14px;font-weight:600}
-main{max-width:840px;margin:0 auto;padding:8px 16px 60px}
-.card{background:var(--white);border-radius:14px;padding:22px;margin-bottom:16px;box-shadow:0 4px 0 var(--deep)}
-h2{margin:0 0 4px;font-size:1.6rem}
-h3{margin:0 0 6px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 'DM Sans',system-ui,sans-serif;min-height:100vh}
+.stage{background:radial-gradient(ellipse at 50% -10%,var(--glow),transparent 70%)}
+header{max-width:860px;margin:0 auto;padding:34px 20px 10px;text-align:center}
+.logo{font-family:Impact,Haettenschweiler,'Arial Narrow Bold',sans-serif;color:var(--ink);line-height:.95;margin-bottom:14px}
+.logo b{display:block;font-weight:400;font-size:2.2rem;letter-spacing:.03em}
+.logo i{display:block;font-style:normal;font-size:.9rem;color:var(--pink)}
+.logo span{display:block;font-size:1.5rem;letter-spacing:.05em}
+h1{font:400 clamp(2.2rem,9vw,4rem)/1 'Bagel Fat One','Arial Black',sans-serif;margin:0;color:var(--pink)}
+header p{margin:10px auto 0;max-width:34em;color:var(--muted)}
+main{max-width:860px;margin:0 auto;padding:16px 20px 90px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 8px 30px var(--glow);margin-bottom:16px}
+h2{font:400 clamp(1.6rem,6vw,2.3rem)/1.1 'Bagel Fat One',sans-serif;margin:0 0 4px}
+h3{margin:18px 0 4px;font-size:1.2rem}
 .sub{color:var(--muted);margin:0 0 14px}
-button{font:600 .95rem system-ui,sans-serif;padding:10px 18px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--white);cursor:pointer}
-button:hover{background:var(--deep);border-color:var(--deep)}
-button.alt{background:var(--white);color:var(--ink)}
-button.alt:hover{background:var(--soft);border-color:var(--ink);color:var(--ink)}
-button.sm{padding:6px 12px;font-size:.85rem}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--green);outline-offset:2px}
-input,textarea{width:100%;font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:10px;margin:0 0 10px;background:var(--white);color:var(--ink)}
-textarea{min-height:70px;resize:vertical}
-.row{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
-.row>input{flex:1;min-width:140px}
-.top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+button{font:700 .95rem 'DM Sans',sans-serif;padding:10px 20px;border-radius:999px;border:2px solid var(--pink);background:var(--pink);color:var(--pink-ink);cursor:pointer}
+button:hover{opacity:.88}
+button.alt{background:transparent;color:var(--pink)}
+button.alt:hover{background:var(--glow);opacity:1}
+button.sm{padding:6px 14px;font-size:.85rem}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input{width:100%;font:inherit;padding:10px 14px;border:2px solid var(--line);border-radius:12px;margin:0 0 10px;background:var(--surface);color:var(--ink)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>input{flex:1;min-width:150px;margin:0 0 8px}
+.row>button{margin-bottom:8px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;color:var(--muted)}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
 .tabs button{flex:0 0 auto}
-.tabs button[aria-selected="true"]{background:var(--green);border-color:var(--green)}
-.bar{height:12px;border-radius:99px;background:var(--soft);overflow:hidden;border:1px solid var(--line)}
-.bar i{display:block;height:100%;background:var(--green);transition:width .3s}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--gold));transition:width .3s}
 .pct{font-size:.9rem;color:var(--muted);margin:6px 0 14px}
-.runway{display:inline-block;background:var(--ink);color:var(--white);padding:4px 14px;border-radius:99px;font-weight:700;margin:4px 8px 8px 0}
-.due{display:inline-block;background:var(--soft);padding:4px 14px;border-radius:99px;font-weight:600;color:var(--deep)}
 ul{list-style:none;margin:0;padding:0}
-li label{display:flex;gap:12px;padding:11px 2px;border-top:1px solid var(--line);cursor:pointer;align-items:flex-start}
-li input[type=checkbox]{width:22px;height:22px;margin:2px 0 0;accent-color:var(--green);flex:0 0 auto}
-li input:checked+span{text-decoration:line-through;color:var(--muted)}
-.done{color:var(--deep);font-weight:700}
-.err{color:#b00020;font-weight:600;min-height:1.4em;margin:0 0 8px}
-.hint{background:var(--soft);border-left:5px solid var(--green);padding:10px 14px;border-radius:0 10px 10px 0;margin-top:12px}
-.eped{border:2px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+li label{display:flex;gap:12px;align-items:flex-start;padding:12px 4px;border-top:1px solid var(--line);cursor:pointer}
+li input[type=checkbox]{width:22px;height:22px;accent-color:var(--pink);flex:0 0 auto;margin:2px 0 0}
+li input:checked~span{text-decoration:line-through;color:var(--muted)}
+li.rw label{background:var(--glow);border-radius:12px;border-top-color:transparent}
+.badge{background:var(--pink);color:var(--pink-ink);border-radius:99px;padding:1px 10px;font-weight:700;font-size:.85rem;margin-right:6px}
+.ok{color:var(--pink);font-weight:700;min-width:64px}
+.err{color:#d11a3c;font-weight:700;min-height:1.4em;margin:0 0 8px}
+.hint{background:var(--bg);border-left:4px solid var(--gold);padding:10px 14px;border-radius:0 10px 10px 0}
+.eped{border:2px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
 .qrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--white);padding:10px 20px;border-radius:99px;font-weight:600}
+.savebar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line);display:flex;gap:10px;justify-content:center}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:99px;font-weight:700;z-index:5}
 </style>
 </head>
 <body>
-<div class="logo"><b>WORLD</b><i>of</i><span>BLOXBURG</span></div>
-<p class="tag">Mini Season Queen Portal</p>
-<main id="app"></main>
+<div class="stage"><header>
+  <div class="logo"><b>WORLD</b><i>of</i><span>BLOXBURG</span></div>
+  <h1>Queen Portal</h1>
+  <p>Log in to see what you need to get ready for each episode.</p>
+</header>
+<main id="app"></main></div>
 
 <script type="module">
-/* ================= SETUP: paste your Firebase web app config ================= */
+/* ===== SETTINGS ===== */
 const firebaseConfig = {
   apiKey: "AIzaSyAV5o20mbx5zv07nL948zOmTWcRwlmI2Gc",
   authDomain: "worldofbloxburgportal.firebaseapp.com",
@@ -64,9 +72,9 @@ const firebaseConfig = {
   messagingSenderId: "526983012869",
   appId: "1:526983012869:web:d30f3c5377bdd55bc7b26c"
 };
-/* Emails that get the admin side (must match the emails in your Firestore rules) */
-const ADMIN_EMAILS = ["worldofbloxburg@gmail.com"];
-/* ============================================================================ */
+/* Usernames that get the host side. Register these yourself first! */
+const ADMIN_USERNAMES = ["worldofbloxburg"];
+/* ==================== */
 
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,updateProfile} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -75,50 +83,48 @@ import {getFirestore,doc,getDoc,setDoc,updateDoc,onSnapshot,collection,getDocs} 
 const app$ = document.getElementById("app");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid = () => Math.random().toString(36).slice(2, 9);
-let auth, db, user = null, isAdmin = false, season = {episodes: []}, me = {progress: {}};
+const clean = u => u.trim().toLowerCase().replace(/\s+/g, "_").replace(/[^a-z0-9._-]/g, "");
+const toEmail = u => clean(u) + "@worldofbloxburg.app";
+const RW = /^\s*runway\s*:\s*/i;
+
+const fb = initializeApp(firebaseConfig), auth = getAuth(fb), db = getFirestore(fb);
+let user = null, isAdmin = false, season = {episodes: []}, me = {progress: {}};
 let epIdx = 0, mode = "login", adminTab = "eps", queens = [], pickedQ = null, unsub = [];
 
-if (!firebaseConfig.apiKey || firebaseConfig.apiKey === "PASTE_HERE") {
-  app$.innerHTML = `<div class="card"><h2>Almost ready</h2><p>Paste your Firebase config into the SETUP block at the top of this file, then reload.</p></div>`;
-} else {
-  const fb = initializeApp(firebaseConfig); auth = getAuth(fb); db = getFirestore(fb);
-  onAuthStateChanged(auth, async u => {
-    unsub.forEach(f => f()); unsub = []; user = u;
-    if (!u) { render(); return; }
-    isAdmin = ADMIN_EMAILS.map(e => e.toLowerCase()).includes((u.email || "").toLowerCase());
-    try {
-      if (isAdmin) {
-        const s = await getDoc(doc(db, "season", "current"));
-        season = s.exists() ? s.data() : {episodes: []};
-        season.episodes ||= [];
-      } else {
-        unsub.push(onSnapshot(doc(db, "season", "current"), s => { season = s.exists() ? s.data() : {episodes: []}; season.episodes ||= []; render(); }));
-        const ref = doc(db, "queens", u.uid);
-        await setDoc(ref, {name: u.displayName || u.email, email: u.email}, {merge: true});
-        unsub.push(onSnapshot(ref, s => { me = s.data() || {progress: {}}; me.progress ||= {}; render(); }));
-      }
-    } catch (e) { toast("Could not load data: " + e.code); }
-    render();
-  });
-}
+onAuthStateChanged(auth, async u => {
+  unsub.forEach(f => f()); unsub = []; user = u;
+  if (!u) { render(); return; }
+  isAdmin = ADMIN_USERNAMES.map(clean).includes(u.email.split("@")[0]);
+  try {
+    if (isAdmin) {
+      const s = await getDoc(doc(db, "season", "current"));
+      season = s.exists() ? s.data() : {episodes: []}; season.episodes ||= [];
+    } else {
+      unsub.push(onSnapshot(doc(db, "season", "current"), s => { season = s.exists() ? s.data() : {episodes: []}; season.episodes ||= []; render(); }));
+      const ref = doc(db, "queens", u.uid);
+      await setDoc(ref, {name: u.displayName || u.email.split("@")[0]}, {merge: true});
+      unsub.push(onSnapshot(ref, s => { me = s.data() || {}; me.progress ||= {}; render(); }));
+    }
+  } catch (e) { toast("Could not load: " + e.code); }
+  render();
+});
 
 function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 2200); }
 const bar = p => `<div class="bar"><i style="width:${p}%"></i></div>`;
-const pctOf = (prog) => { let t = 0, d = 0; season.episodes.forEach(e => (e.tasks || []).forEach(k => { t++; if (prog?.[k.id]) d++; })); return {t, d, p: t ? Math.round(d / t * 100) : 0}; };
+const stats = prog => { let t = 0, d = 0; season.episodes.forEach(e => (e.tasks || []).forEach(k => { t++; if (prog?.[k.id]) d++; })); return {t, d, p: t ? Math.round(d / t * 100) : 0}; };
+const taskText = txt => RW.test(txt) ? `<span class="badge">Runway</span>${esc(txt.replace(RW, ""))}` : esc(txt);
 
 function render() {
-  if (!auth) return;
   if (!user) return renderLogin();
-  const head = `<div class="top"><span style="color:#fff;font-weight:600">${esc(user.displayName || user.email)}${isAdmin ? " (host)" : ""}</span><button class="alt sm" data-act="out">Log out</button></div>`;
+  const head = `<div class="top"><span>${esc(user.displayName || "")}${isAdmin ? " (host)" : ""}</span><button class="alt sm" data-act="out">Log out</button></div>`;
   app$.innerHTML = head + (isAdmin ? adminHtml() : queenHtml());
 }
 
 function renderLogin() {
   const reg = mode === "register";
-  app$.innerHTML = `<div class="card"><h2>${reg ? "Create your queen account" : "Welcome back, queen"}</h2>
-  <p class="sub">${reg ? "Use the name you compete under." : "Log in to see what you need to prepare."}</p>
-  ${reg ? '<input id="nm" placeholder="Queen name" autocomplete="nickname">' : ""}
-  <input id="em" type="email" placeholder="Email" autocomplete="email">
+  app$.innerHTML = `<div class="card"><h2>${reg ? "Create your account" : "Welcome back, queen"}</h2>
+  <p class="sub">${reg ? "Pick a username and password." : "Log in to see your list."}</p>
+  <input id="un" placeholder="Username" autocomplete="username" autocapitalize="none">
   <input id="pw" type="password" placeholder="Password (6+ characters)" autocomplete="${reg ? "new-password" : "current-password"}">
   <p class="err" id="err"></p>
   <div class="row"><button data-act="${reg ? "reg" : "login"}">${reg ? "Create account" : "Log in"}</button>
@@ -126,78 +132,67 @@ function renderLogin() {
 }
 
 function queenHtml() {
-  const eps = season.episodes;
-  if (!eps.length) return `<div class="card"><h2>Hello, ${esc(user.displayName || "queen")}</h2><p class="sub">The host hasn’t posted any episodes yet. Check back soon.</p></div>`;
+  const eps = season.episodes, name = user.displayName || "queen";
+  if (!eps.length) return `<div class="card"><h2>Hello, ${esc(name)}</h2><p class="sub">No episodes posted yet. Check back soon.</p></div>`;
   if (epIdx >= eps.length) epIdx = 0;
-  const e = eps[epIdx], s = pctOf(me.progress);
-  return `<div class="card"><h2>Hello, ${esc(user.displayName || "queen")}</h2><p class="sub">Your preparation list.</p>
-  ${bar(s.p)}<p class="pct">${s.d} of ${s.t} things ready (${s.p}%)</p>
-  <div class="tabs">${eps.map((x, i) => `<button class="${i === epIdx ? "" : "alt"}" data-act="ep" data-i="${i}" aria-selected="${i === epIdx}">${esc(x.name || "Episode " + (i + 1))}</button>`).join("")}</div>
-  <h3>${esc(e.title)}</h3>
-  ${e.runway ? `<span class="runway">Runway: ${esc(e.runway)}</span>` : ""}${e.due ? `<span class="due">Due: ${esc(e.due)}</span>` : ""}
-  ${e.brief ? `<p>${esc(e.brief).replace(/\n/g, "<br>")}</p>` : ""}
-  ${(e.tasks || []).length ? `<ul>${e.tasks.map(k => `<li><label><input type="checkbox" data-task="${k.id}" ${me.progress[k.id] ? "checked" : ""}><span>${esc(k.text)}</span></label></li>`).join("")}</ul>` : '<p class="hint">Nothing to prepare for this episode yet.</p>'}
-  </div>`;
+  const e = eps[epIdx], s = stats(me.progress);
+  return `<div class="card"><h2>Hello, ${esc(name)}</h2><p class="sub">Tick things off as you get them ready.</p>
+  ${bar(s.p)}<p class="pct">${s.d} of ${s.t} ready (${s.p}%)</p>
+  <div class="tabs">${eps.map((x, i) => `<button class="${i === epIdx ? "" : "alt"}" data-act="ep" data-i="${i}">${esc(x.name || "Episode " + (i + 1))}</button>`).join("")}</div>
+  ${(e.tasks || []).length ? `<ul>${e.tasks.map(k => `<li class="${RW.test(k.text) ? "rw" : ""}"><label><input type="checkbox" data-task="${k.id}" ${me.progress[k.id] ? "checked" : ""}><span>${taskText(k.text)}</span></label></li>`).join("")}</ul>` : '<p class="hint">Nothing to prepare for this episode yet.</p>'}</div>`;
 }
 
 function adminHtml() {
   const tabs = `<div class="tabs"><button class="${adminTab === "eps" ? "" : "alt"}" data-act="tab" data-t="eps">Episodes</button><button class="${adminTab === "queens" ? "" : "alt"}" data-act="tab" data-t="queens">Queens’ progress</button></div>`;
-  return `<div class="card">${tabs}${adminTab === "eps" ? epsEditor() : queensView()}</div>`;
+  return `<div class="card">${tabs}${adminTab === "eps" ? epsEditor() : queensView()}</div>` +
+    (adminTab === "eps" ? `<div class="savebar"><button class="alt" data-act="addep">Add episode</button><button data-act="save">Save changes</button></div>` : "");
 }
 
 function epsEditor() {
-  return `<h2>Episodes</h2><p class="sub">Set the runway theme and what queens need to prepare. Queens see changes after you save.</p>
+  return `<h2>Episodes</h2><p class="sub">Add things for queens to prepare. Start one with RUNWAY: to make it stand out as the runway look.</p>
   ${season.episodes.map((e, i) => `<div class="eped" data-e="${i}">
-    <div class="row"><input data-f="name" value="${esc(e.name)}" placeholder="Episode name (e.g. Episode 1)"><button class="alt sm" data-act="delep">Delete episode</button></div>
-    <input data-f="title" value="${esc(e.title)}" placeholder="Challenge title (e.g. Snatch Game)">
-    <input data-f="runway" value="${esc(e.runway)}" placeholder="Runway theme (e.g. Debut Glam)">
-    <input data-f="due" value="${esc(e.due)}" placeholder="Due (e.g. Saturday 7pm)">
-    <textarea data-f="brief" placeholder="Short brief for the queens">${esc(e.brief)}</textarea>
-    <b>Things to prepare</b>
-    ${(e.tasks || []).map((k, j) => `<div class="row"><input data-task-text="${j}" value="${esc(k.text)}" placeholder="Something to prepare"><button class="alt sm" data-act="deltask" data-j="${j}" aria-label="Remove">Remove</button></div>`).join("")}
-    <button class="alt sm" data-act="addtask">Add something to prepare</button></div>`).join("") || '<p class="hint">No episodes yet. Add the first one.</p>'}
-  <div class="row"><button class="alt" data-act="addep">Add episode</button><button data-act="save">Save changes</button></div>`;
+    <div class="row"><input data-f="name" value="${esc(e.name)}" placeholder="Episode name"><button class="alt sm" data-act="delep">Delete</button></div>
+    ${(e.tasks || []).map((k, j) => `<div class="row"><input data-tt="${j}" value="${esc(k.text)}" placeholder="Something to prepare"><button class="alt sm" data-act="deltask" data-j="${j}">Remove</button></div>`).join("")}
+    <div class="row"><button class="alt sm" data-act="addtask">Add thing to prepare</button><button class="alt sm" data-act="addrw">Add RUNWAY</button></div></div>`).join("") || '<p class="hint">No episodes yet. Press Add episode.</p>'}`;
 }
 
 function queensView() {
   if (pickedQ) {
-    const q = queens.find(x => x.id === pickedQ), s = pctOf(q?.progress);
-    return `<button class="alt sm" data-act="back">Back to all queens</button><h2 style="margin-top:12px">${esc(q?.name)}</h2><p class="sub">${esc(q?.email)}</p>${bar(s.p)}<p class="pct">${s.d} of ${s.t} done (${s.p}%)</p>
-    ${season.episodes.map(e => `<h3>${esc(e.name)}: ${esc(e.title)}</h3><ul>${(e.tasks || []).map(k => `<li><label style="cursor:default"><span class="done">${q?.progress?.[k.id] ? "Done" : "Not yet"}</span><span>${esc(k.text)}</span></label></li>`).join("") || "<li>No tasks</li>"}</ul>`).join("")}`;
+    const q = queens.find(x => x.id === pickedQ), s = stats(q?.progress);
+    return `<button class="alt sm" data-act="back">Back</button><h2 style="margin-top:12px">${esc(q?.name)}</h2>${bar(s.p)}<p class="pct">${s.d} of ${s.t} done (${s.p}%)</p>
+    ${season.episodes.map(e => `<h3>${esc(e.name)}</h3><ul>${(e.tasks || []).map(k => `<li><label style="cursor:default"><span class="ok">${q?.progress?.[k.id] ? "Done" : "Not yet"}</span><span>${taskText(k.text)}</span></label></li>`).join("") || "<li>No tasks</li>"}</ul>`).join("")}`;
   }
   return `<h2>Queens</h2><p class="sub">Tap a queen to see her progress. Only you can see this.</p>` +
-    (queens.length ? queens.map(q => `<div class="qrow"><div><b>${esc(q.name)}</b><div class="pct" style="margin:0">${pctOf(q.progress).p}% ready</div></div><button class="sm" data-act="pick" data-id="${q.id}">View</button></div>`).join("") : '<p class="hint">No queens have signed up yet.</p>');
+    (queens.length ? queens.map(q => `<div class="qrow"><div><b>${esc(q.name)}</b><div class="pct" style="margin:0">${stats(q.progress).p}% ready</div></div><button class="sm" data-act="pick" data-id="${q.id}">View</button></div>`).join("") : '<p class="hint">No queens have signed up yet.</p>');
 }
 
-const val = id => document.getElementById(id)?.value.trim() || "";
-const errMsg = c => ({"auth/invalid-credential": "Wrong email or password.", "auth/email-already-in-use": "That email already has an account.", "auth/weak-password": "Password needs 6 or more characters.", "auth/invalid-email": "Check the email address."}[c] || "Something went wrong: " + c);
+const val = id => document.getElementById(id)?.value || "";
+const errMsg = c => ({"auth/invalid-credential": "Wrong username or password.", "auth/email-already-in-use": "That username is taken.", "auth/weak-password": "Password needs 6 or more characters.", "auth/invalid-email": "Use letters and numbers in your username.", "auth/operation-not-allowed": "Email/Password sign-in isn’t switched on in Firebase."}[c] || "Something went wrong: " + c);
+const loadQueens = async () => { queens = (await getDocs(collection(db, "queens"))).docs.map(d => ({id: d.id, ...d.data()})); };
 
 document.addEventListener("click", async ev => {
   const b = ev.target.closest("[data-act]"); if (!b) return;
-  const a = b.dataset.act, eps = season.episodes, e = b.closest(".eped")?.dataset.e;
+  const a = b.dataset.act, eps = season.episodes, e = +(b.closest(".eped")?.dataset.e);
   try {
     if (a === "mode") { mode = mode === "login" ? "register" : "login"; render(); }
-    else if (a === "login") await signInWithEmailAndPassword(auth, val("em"), val("pw"));
+    else if (a === "login") { if (!clean(val("un"))) throw {code: "auth/invalid-email"}; await signInWithEmailAndPassword(auth, toEmail(val("un")), val("pw")); }
     else if (a === "reg") {
-      if (!val("nm")) { document.getElementById("err").textContent = "Enter your queen name."; return; }
-      const c = await createUserWithEmailAndPassword(auth, val("em"), val("pw"));
-      await updateProfile(c.user, {displayName: val("nm")});
-      await setDoc(doc(db, "queens", c.user.uid), {name: val("nm"), email: c.user.email}, {merge: true});
-      user = auth.currentUser; render();
+      if (!clean(val("un"))) throw {code: "auth/invalid-email"};
+      const c = await createUserWithEmailAndPassword(auth, toEmail(val("un")), val("pw"));
+      await updateProfile(c.user, {displayName: val("un").trim()});
+      await setDoc(doc(db, "queens", c.user.uid), {name: val("un").trim()}, {merge: true});
+      render();
     }
     else if (a === "out") { await signOut(auth); mode = "login"; }
     else if (a === "ep") { epIdx = +b.dataset.i; render(); }
-    else if (a === "tab") {
-      adminTab = b.dataset.t; pickedQ = null;
-      if (adminTab === "queens") queens = (await getDocs(collection(db, "queens"))).docs.map(d => ({id: d.id, ...d.data()}));
-      render();
-    }
-    else if (a === "addep") { eps.push({id: uid(), name: "Episode " + (eps.length + 1), title: "", runway: "", due: "", brief: "", tasks: []}); render(); }
-    else if (a === "delep") { if (confirm("Delete this episode?")) { eps.splice(+e, 1); render(); } }
-    else if (a === "addtask") { (eps[+e].tasks ||= []).push({id: uid(), text: ""}); render(); }
-    else if (a === "deltask") { eps[+e].tasks.splice(+b.dataset.j, 1); render(); }
+    else if (a === "tab") { adminTab = b.dataset.t; pickedQ = null; if (adminTab === "queens") await loadQueens(); render(); }
+    else if (a === "addep") { eps.push({id: uid(), name: "Episode " + (eps.length + 1), tasks: []}); render(); }
+    else if (a === "delep") { if (confirm("Delete this episode?")) { eps.splice(e, 1); render(); } }
+    else if (a === "addtask") { (eps[e].tasks ||= []).push({id: uid(), text: ""}); render(); }
+    else if (a === "addrw") { (eps[e].tasks ||= []).push({id: uid(), text: "RUNWAY: "}); render(); }
+    else if (a === "deltask") { eps[e].tasks.splice(+b.dataset.j, 1); render(); }
     else if (a === "save") { await setDoc(doc(db, "season", "current"), season); toast("Saved"); }
-    else if (a === "pick") { queens = (await getDocs(collection(db, "queens"))).docs.map(d => ({id: d.id, ...d.data()})); pickedQ = b.dataset.id; render(); }
+    else if (a === "pick") { await loadQueens(); pickedQ = b.dataset.id; render(); }
     else if (a === "back") { pickedQ = null; render(); }
   } catch (x) { const el = document.getElementById("err"); if (el) el.textContent = errMsg(x.code); else toast(errMsg(x.code)); }
 });
@@ -206,7 +201,7 @@ document.addEventListener("input", ev => {
   const t = ev.target, box = t.closest(".eped"); if (!box) return;
   const e = season.episodes[+box.dataset.e];
   if (t.dataset.f) e[t.dataset.f] = t.value;
-  else if (t.dataset.taskText !== undefined) e.tasks[+t.dataset.taskText].text = t.value;
+  else if (t.dataset.tt !== undefined) e.tasks[+t.dataset.tt].text = t.value;
 });
 
 document.addEventListener("change", async ev => {
