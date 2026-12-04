@@ -57,8 +57,12 @@ li input:checked+span{text-decoration:line-through;color:var(--muted)}
 <script type="module">
 /* ================= SETUP: paste your Firebase web app config ================= */
 const firebaseConfig = {
-  apiKey: "PASTE_HERE", authDomain: "PASTE_HERE", projectId: "PASTE_HERE",
-  storageBucket: "PASTE_HERE", messagingSenderId: "PASTE_HERE", appId: "PASTE_HERE"
+  apiKey: "AIzaSyAV5o20mbx5zv07nL948zOmTWcRwlmI2Gc",
+  authDomain: "worldofbloxburgportal.firebaseapp.com",
+  projectId: "worldofbloxburgportal",
+  storageBucket: "worldofbloxburgportal.firebasestorage.app",
+  messagingSenderId: "526983012869",
+  appId: "1:526983012869:web:d30f3c5377bdd55bc7b26c"
 };
 /* Emails that get the admin side (must match the emails in your Firestore rules) */
 const ADMIN_EMAILS = ["host@example.com"];
@@ -74,7 +78,7 @@ const uid = () => Math.random().toString(36).slice(2, 9);
 let auth, db, user = null, isAdmin = false, season = {episodes: []}, me = {progress: {}};
 let epIdx = 0, mode = "login", adminTab = "eps", queens = [], pickedQ = null, unsub = [];
 
-if (firebaseConfig.apiKey === "PASTE_HERE") {
+if (!firebaseConfig.apiKey || firebaseConfig.apiKey === "PASTE_HERE") {
   app$.innerHTML = `<div class="card"><h2>Almost ready</h2><p>Paste your Firebase config into the SETUP block at the top of this file, then reload.</p></div>`;
 } else {
   const fb = initializeApp(firebaseConfig); auth = getAuth(fb); db = getFirestore(fb);
